@@ -1,0 +1,146 @@
+{
+  "calc_run_id": "adaf0a245636",
+  "plan_version": "5150a56e06cb",
+  "n_controls": 10,
+  "n_exceptions": 3,
+  "controls": [
+    {
+      "control_id": "C01",
+      "name": "Signed plan acknowledgement before payout",
+      "objective": "Every paid rep has e-signed the plan document they are paid on",
+      "status": "EXCEPTION",
+      "n_exceptions": 2,
+      "exceptions": [
+        {
+          "rep_id": "R020",
+          "plan_id": "AE_CORE"
+        },
+        {
+          "rep_id": "R042",
+          "plan_id": "AE_CORE"
+        }
+      ]
+    },
+    {
+      "control_id": "C02",
+      "name": "Payout cap",
+      "objective": "Quota-based earnings <= 2.6x prorated target incentive",
+      "status": "PASS",
+      "n_exceptions": 0,
+      "exceptions": []
+    },
+    {
+      "control_id": "C03",
+      "name": "Crediting reconciliation",
+      "objective": "Primary credits (incl. HOUSE) reconcile to net invoiced revenue",
+      "status": "PASS",
+      "n_exceptions": 0,
+      "exceptions": []
+    },
+    {
+      "control_id": "C04",
+      "name": "No payouts after termination",
+      "objective": "No payout line dated after the rep's final settlement quarter",
+      "status": "PASS",
+      "n_exceptions": 0,
+      "exceptions": []
+    },
+    {
+      "control_id": "C05",
+      "name": "Segregation of duties on quota changes",
+      "objective": "Quota changes are approved by someone other than the requester",
+      "status": "EXCEPTION",
+      "n_exceptions": 2,
+      "exceptions": [
+        {
+          "change_id": "QC001",
+          "territory_id": "US_EAST-G01",
+          "quarter": 3,
+          "requested_by": "fin.ops.lead"
+        },
+        {
+          "change_id": "QC004",
+          "territory_id": "US_EAST-G02",
+          "quarter": 4,
+          "requested_by": "sales.ops.dir"
+        }
+      ]
+    },
+    {
+      "control_id": "C06",
+      "name": "Windfall deal review",
+      "objective": "Any single credited sale > 15% of annual quota is routed for management review",
+      "status": "EXCEPTION",
+      "n_exceptions": 7,
+      "exceptions": [
+        {
+          "rep_id": "R043",
+          "invoice_line_id": "IL0014323",
+          "pct_of_annual_quota": 0.198
+        },
+        {
+          "rep_id": "R041",
+          "invoice_line_id": "IL0013579",
+          "pct_of_annual_quota": 0.193
+        },
+        {
+          "rep_id": "R049",
+          "invoice_line_id": "IL0016691",
+          "pct_of_annual_quota": 0.181
+        },
+        {
+          "rep_id": "R045",
+          "invoice_line_id": "IL0014958",
+          "pct_of_annual_quota": 0.178
+        },
+        {
+          "rep_id": "R044",
+          "invoice_line_id": "IL0014712",
+          "pct_of_annual_quota": 0.158
+        },
+        {
+          "rep_id": "R039",
+          "invoice_line_id": "IL0012682",
+          "pct_of_annual_quota": 0.156
+        },
+        {
+          "rep_id": "R044",
+          "invoice_line_id": "IL0014859",
+          "pct_of_annual_quota": 0.153
+        }
+      ]
+    },
+    {
+      "control_id": "C07",
+      "name": "Recalculation reproducibility",
+      "objective": "An independent re-run of the engine reproduces every line (id, period, amount)",
+      "status": "PASS",
+      "n_exceptions": 0,
+      "exceptions": []
+    },
+    {
+      "control_id": "C08",
+      "name": "Payout lineage",
+      "objective": "Every payout line carries run id, plan version, inputs snapshot and a valid plan assignment",
+      "status": "PASS",
+      "n_exceptions": 0,
+      "exceptions": []
+    },
+    {
+      "control_id": "C09",
+      "name": "FX rate completeness",
+      "objective": "Monthly actual FX rate exists for every pay currency",
+      "status": "PASS",
+      "n_exceptions": 0,
+      "exceptions": []
+    },
+    {
+      "control_id": "C10",
+      "name": "Data quality gate",
+      "objective": "All blocking data quality checks pass before calculation",
+      "status": "PASS",
+      "n_exceptions": 0,
+      "exceptions": []
+    }
+  ]
+}

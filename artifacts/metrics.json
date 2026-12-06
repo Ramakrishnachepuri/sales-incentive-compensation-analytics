@@ -1,0 +1,302 @@
+{
+  "plan_year": 2026,
+  "calc_run_id": "adaf0a245636",
+  "plan_version": "5150a56e06cb",
+  "n_reps_paid": 52,
+  "n_payout_lines": 331,
+  "cost_of_sales": {
+    "net_revenue_usd": 106400536.0,
+    "net_revenue_usd_at_plan_fx": 107289733.0,
+    "gross_margin_usd": 65906972.0,
+    "incentive_payout_usd": 2679482.0,
+    "incentive_cos_pct": 2.52,
+    "incentive_pct_of_gross_margin": 4.07,
+    "total_comp_cos_pct": 6.14,
+    "by_region": [
+      {
+        "region": "LATAM",
+        "revenue_usd": 19498282.0,
+        "incentive_usd": 512826.0,
+        "incentive_cos_pct": 2.63
+      },
+      {
+        "region": "NA",
+        "revenue_usd": 86902255.0,
+        "incentive_usd": 2166656.0,
+        "incentive_cos_pct": 2.49
+      }
+    ],
+    "by_country": [
+      {
+        "country": "US",
+        "revenue_usd": 75393560.0,
+        "incentive_usd": 1824356.0,
+        "incentive_cos_pct": 2.42
+      },
+      {
+        "country": "CA",
+        "revenue_usd": 11508695.0,
+        "incentive_usd": 342300.0,
+        "incentive_cos_pct": 2.97
+      },
+      {
+        "country": "BR",
+        "revenue_usd": 10266404.0,
+        "incentive_usd": 258898.0,
+        "incentive_cos_pct": 2.52
+      },
+      {
+        "country": "MX",
+        "revenue_usd": 4555424.0,
+        "incentive_usd": 133680.0,
+        "incentive_cos_pct": 2.93
+      },
+      {
+        "country": "CL",
+        "revenue_usd": 2045364.0,
+        "incentive_usd": 43927.0,
+        "incentive_cos_pct": 2.15
+      },
+      {
+        "country": "AR",
+        "revenue_usd": 1809643.0,
+        "incentive_usd": 45320.0,
+        "incentive_cos_pct": 2.5
+      },
+      {
+        "country": "CO",
+        "revenue_usd": 821447.0,
+        "incentive_usd": 31000.0,
+        "incentive_cos_pct": 3.77
+      }
+    ]
+  },
+  "pay_for_performance": {
+    "n_reps": 43,
+    "pearson_attainment_vs_payout": 0.9663,
+    "spearman_attainment_vs_payout": 0.9693,
+    "payout_slope_per_1pt_attainment": 1.5721,
+    "top_quartile_share_of_payout": 0.3824,
+    "avg_payout_pct_target_below_100": 0.8406,
+    "avg_payout_pct_target_at_or_above_100": 1.4931
+  },
+  "attainment": {
+    "n_reps": 43,
+    "median_attainment": 1.0538,
+    "mean_attainment": 1.078,
+    "p10_attainment": 0.801,
+    "p90_attainment": 1.3874,
+    "pct_reps_at_or_above_quota": 0.6047,
+    "pct_reps_below_threshold_50": 0.0,
+    "gini_attainment": 0.1265,
+    "buckets": {
+      "<50%": 0,
+      "50-75%": 2,
+      "75-90%": 10,
+      "90-100%": 5,
+      "100-110%": 8,
+      "110-125%": 10,
+      "125-150%": 5,
+      ">=150%": 3
+    }
+  },
+  "leakage": {
+    "total_payout_usd": 2679482.0,
+    "spiff_cost_usd": 87123.0,
+    "draw_topups_usd": 10922.0,
+    "clawbacks_usd": 0.0,
+    "overlay_specialist_cost_usd": 221259.0,
+    "quota_payout_to_reps_below_threshold_usd": 0.0,
+    "house_revenue_vacancy_usd": 2462893.0,
+    "house_revenue_late_credits_outside_window_usd": 0.0,
+    "constant_currency_gap_usd": 889197.0,
+    "credits_by_reason": [
+      {
+        "reason": "CANCELLATION",
+        "n_lines": 5,
+        "usd": -945786.0
+      },
+      {
+        "reason": "PRICE_ADJUSTMENT",
+        "n_lines": 130,
+        "usd": -45077.0
+      },
+      {
+        "reason": "RETURN",
+        "n_lines": 466,
+        "usd": -1080904.0
+      }
+    ],
+    "payout_outliers_z2": [
+      {
+        "rep_id": "R047",
+        "role": "ACCOUNT_EXEC",
+        "attainment": 1.5811,
+        "payout_pct_of_target": 2.1017,
+        "z": 2.21
+      }
+    ],
+    "windfall_lines": 7,
+    "windfall_usd": 2351451.0
+  },
+  "quota_fairness": {
+    "n_territories": 37,
+    "quota_to_potential_cv": 0.1074,
+    "spearman_quota_index_vs_attainment": -0.6105,
+    "pct_territories_quota_index_gt_1_15": 0.1081,
+    "toughest_quotas": [
+      {
+        "territory_id": "US_WEST-G01",
+        "quota_index": 1.255,
+        "attainment": 0.596
+      },
+      {
+        "territory_id": "MEXICO-G02",
+        "quota_index": 1.251,
+        "attainment": 0.868
+      },
+      {
+        "territory_id": "US_CENTRAL-G04",
+        "quota_index": 1.176,
+        "attainment": 0.718
+      }
+    ],
+    "easiest_quotas": [
+      {
+        "territory_id": "CANADA-K01",
+        "quota_index": 0.865,
+        "attainment": 1.335
+      },
+      {
+        "territory_id": "US_EAST-G06",
+        "quota_index": 0.909,
+        "attainment": 1.016
+      },
+      {
+        "territory_id": "US_EAST-K01",
+        "quota_index": 0.929,
+        "attainment": 1.237
+      }
+    ]
+  },
+  "payout_by_line_type_usd": {
+    "ADVANCE": 1174227.0,
+    "DRAW": 10922.0,
+    "MBO": 473498.0,
+    "SPIFF": 87123.0,
+    "TRUE_UP": 933712.0
+  },
+  "payout_by_role_usd": {
+    "ACCOUNT_EXEC": 1600786.0,
+    "DIRECTOR": 116749.0,
+    "KAM": 436839.0,
+    "MANAGER": 303848.0,
+    "SPECIALIST": 221259.0
+  },
+  "liability_forecast": {
+    "as_of": "2026-09-30",
+    "paid_to_date_usd": 1246160.0,
+    "projected_annual_payout_usd": 2636206.0,
+    "projected_remaining_liability_usd": 1390046.0,
+    "method": "YTD attainment pace x remaining phased quota, YTD product mix, full plan mechanics re-run",
+    "actual_annual_payout_usd": 2679482.0,
+    "actual_remaining_liability_usd": 1433323.0,
+    "forecast_error_pct_of_remaining": -3.02,
+    "forecast_error_pct_of_annual": -1.62
+  },
+  "what_if": [
+    {
+      "scenario": "accelerators +50%",
+      "total_payout_usd": 2935974.0,
+      "delta_vs_baseline_usd": 256492.0,
+      "delta_pct": 9.57,
+      "delta_by_role_usd": {
+        "ACCOUNT_EXEC": 152846.0,
+        "DIRECTOR": 4798.0,
+        "KAM": 63179.0,
+        "MANAGER": 14199.0,
+        "SPECIALIST": 21470.0
+      },
+      "incentive_cos_pct": 2.759
+    },
+    {
+      "scenario": "accelerators -50%",
+      "total_payout_usd": 2422990.0,
+      "delta_vs_baseline_usd": -256492.0,
+      "delta_pct": -9.57,
+      "delta_by_role_usd": {
+        "ACCOUNT_EXEC": -152846.0,
+        "DIRECTOR": -4798.0,
+        "KAM": -63179.0,
+        "MANAGER": -14199.0,
+        "SPECIALIST": -21470.0
+      },
+      "incentive_cos_pct": 2.277
+    },
+    {
+      "scenario": "cap payout factor at 1.8x",
+      "total_payout_usd": 2626045.0,
+      "delta_vs_baseline_usd": -53437.0,
+      "delta_pct": -1.99,
+      "delta_by_role_usd": {
+        "ACCOUNT_EXEC": -35254.0,
+        "DIRECTOR": 0.0,
+        "KAM": -13412.0,
+        "MANAGER": 0.0,
+        "SPECIALIST": -4771.0
+      },
+      "incentive_cos_pct": 2.468
+    },
+    {
+      "scenario": "threshold raised to 70%",
+      "total_payout_usd": 2576110.0,
+      "delta_vs_baseline_usd": -103372.0,
+      "delta_pct": -3.86,
+      "delta_by_role_usd": {
+        "ACCOUNT_EXEC": -97052.0,
+        "DIRECTOR": 0.0,
+        "KAM": -533.0,
+        "MANAGER": 0.0,
+        "SPECIALIST": -5787.0
+      },
+      "incentive_cos_pct": 2.421
+    },
+    {
+      "scenario": "flatten product mix (all 1.0)",
+      "total_payout_usd": 2504083.0,
+      "delta_vs_baseline_usd": -175399.0,
+      "delta_pct": -6.55,
+      "delta_by_role_usd": {
+        "ACCOUNT_EXEC": -150858.0,
+        "DIRECTOR": 0.0,
+        "KAM": -24541.0,
+        "MANAGER": 0.0,
+        "SPECIALIST": 0.0
+      },
+      "incentive_cos_pct": 2.353
+    },
+    {
+      "scenario": "no SPIFFs",
+      "total_payout_usd": 2592359.0,
+      "delta_vs_baseline_usd": -87123.0,
+      "delta_pct": -3.25,
+      "delta_by_role_usd": {
+        "ACCOUNT_EXEC": -69847.0,
+        "DIRECTOR": 0.0,
+        "KAM": -17276.0,
+        "MANAGER": 0.0,
+        "SPECIALIST": 0.0
+      },
+      "incentive_cos_pct": 2.436
+    }
+  ],
+  "controls": {
+    "n_controls": 10,
+    "n_exceptions": 3,
+    "exceptions": [
+      "C01",
+      "C05",
+      "C06"
+    ]
+  }
+}

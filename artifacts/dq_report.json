@@ -1,0 +1,153 @@
+{
+  "passed": true,
+  "n_checks": 25,
+  "n_failed": 0,
+  "n_warn": 3,
+  "checks": [
+    {
+      "name": "schema: bronze.invoice_lines has required columns",
+      "status": "pass",
+      "offending_rows": 0
+    },
+    {
+      "name": "schema: bronze.reps has required columns",
+      "status": "pass",
+      "offending_rows": 0
+    },
+    {
+      "name": "schema: bronze.quotas has required columns",
+      "status": "pass",
+      "offending_rows": 0
+    },
+    {
+      "name": "schema: bronze.plan_assignments has required columns",
+      "status": "pass",
+      "offending_rows": 0
+    },
+    {
+      "name": "schema: bronze.fx_rates_monthly has required columns",
+      "status": "pass",
+      "offending_rows": 0
+    },
+    {
+      "name": "schema: all raw extracts landed in bronze",
+      "status": "pass",
+      "offending_rows": 0
+    },
+    {
+      "name": "silver.invoice_lines: unique invoice_line_id",
+      "status": "pass",
+      "offending_rows": 0
+    },
+    {
+      "name": "silver.invoice_lines: no null keys / amounts",
+      "status": "pass",
+      "offending_rows": 0
+    },
+    {
+      "name": "silver.invoice_lines: actual FX rate found for every line",
+      "status": "pass",
+      "offending_rows": 0
+    },
+    {
+      "name": "silver.invoice_lines: credits reference an existing original line",
+      "status": "pass",
+      "offending_rows": 0
+    },
+    {
+      "name": "silver.invoice_lines: sign matches line type",
+      "status": "pass",
+      "offending_rows": 0
+    },
+    {
+      "name": "silver.invoice_lines_quarantine: rows quarantined (orphan/incomplete)",
+      "status": "warn",
+      "offending_rows": 8
+    },
+    {
+      "name": "bronze.invoice_lines: duplicate rows collapsed in silver",
+      "status": "warn",
+      "offending_rows": 73
+    },
+    {
+      "name": "fx: every currency has 12 monthly actual rates",
+      "status": "pass",
+      "offending_rows": 0
+    },
+    {
+      "name": "reps: manager_rep_id resolves",
+      "status": "pass",
+      "offending_rows": 0
+    },
+    {
+      "name": "reps: every rep has exactly one plan assignment",
+      "status": "pass",
+      "offending_rows": 0
+    },
+    {
+      "name": "assignments: territory exists",
+      "status": "pass",
+      "offending_rows": 0
+    },
+    {
+      "name": "assignments: no overlapping reps on a territory",
+      "status": "pass",
+      "offending_rows": 0
+    },
+    {
+      "name": "alignments: each account aligned to exactly one territory per day",
+      "status": "pass",
+      "offending_rows": 0
+    },
+    {
+      "name": "split rules: percentages sum to 100% per account",
+      "status": "pass",
+      "offending_rows": 0
+    },
+    {
+      "name": "quotas: positive and complete (4 quarters per territory)",
+      "status": "pass",
+      "offending_rows": 0
+    },
+    {
+      "name": "crediting: primary split credit sums to 100% per invoice line",
+      "status": "pass",
+      "offending_rows": 0
+    },
+    {
+      "name": "crediting: reconciliation primary credit (incl. HOUSE) = net revenue (USD @ plan)",
+      "status": "pass",
+      "offending_rows": 0
+    },
+    {
+      "name": "crediting: every invoice line credited",
+      "status": "pass",
+      "offending_rows": 0
+    },
+    {
+      "name": "crediting: revenue credited to HOUSE (vacancy / outside clawback window)",
+      "status": "warn",
+      "offending_rows": 260
+    }
+  ],
+  "raw_row_counts": {
+    "org_units": 9,
+    "territories": 37,
+    "reps": 52,
+    "rep_territory_assignments": 39,
+    "overlay_coverage": 5,
+    "products": 36,
+    "accounts": 1030,
+    "account_alignments": 1044,
+    "split_rules": 54,
+    "orders": 17748,
+    "invoice_lines": 18437,
+    "fx_rates_monthly": 84,
+    "fx_rates_plan": 7,
+    "quotas": 168,
+    "quota_change_log": 34,
+    "plan_assignments": 52,
+    "mbo_scores": 52,
+    "plan_acknowledgements": 50
+  }
+}
