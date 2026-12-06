@@ -1,0 +1,106 @@
+# SalesComp360 plan book: FY2026 incentive plans for Veridia Diagnostics (fictional).
+#
+# Curves are piecewise-linear (attainment -> payout factor). Below the first point the
+# factor is 0 (threshold); beyond the last point it is flat (cap). Slopes above 1.0
+# between points are accelerators, slopes below 1.0 are decelerators.
+#
+# Quota components pay a quarterly advance on a year-to-date basis, limited to
+# `advance_cap`; the Q4 annual true-up (or final settlement on termination) applies the
+# full curve and nets everything already paid.
+plan_year: 2026
+clawback_window_days: 180
+
+governance:
+  max_payout_multiple_of_target: 2.6     # control: total earnings / prorated TI
+  windfall_pct_of_annual_quota: 0.15     # control: one credited sale > 15% of annual quota -> review
+  outlier_zscore: 3.0
+
+plans:
+  AE_CORE:
+    name: Account Executive - Core Diagnostics
+    roles: [ACCOUNT_EXEC]
+    components:
+      - id: revenue
+        type: quota
+        weight: 0.80
+        measure: PRIMARY
+        advance_cap: 1.0
+        curve: [[0.50, 0.25], [1.00, 1.00], [1.25, 1.75], [1.50, 2.10], [2.00, 2.40]]
+        product_mix: {REAGENT: 1.15, INSTRUMENT: 0.85, SERVICE: 1.00, SOFTWARE: 1.10}
+      - id: mbo
+        type: mbo
+        weight: 0.20
+        score_cap: 1.2
+        requires_active_at_year_end: true
+    draw: {type: recoverable, months: 3, pct_of_target: 1.0}
+
+  KAM_STRATEGIC:
+    name: Key Account Manager - IDN & GPO
+    roles: [KAM]
+    components:
+      - id: revenue
+        type: quota
+        weight: 0.70
+        measure: PRIMARY
+        advance_cap: 1.0
+        curve: [[0.60, 0.30], [1.00, 1.00], [1.20, 1.60], [1.60, 2.00]]
+        product_mix: {REAGENT: 1.20, INSTRUMENT: 0.90, SERVICE: 1.00, SOFTWARE: 1.10}
+      - id: mbo
+        type: mbo
+        weight: 0.30
+        score_cap: 1.2
+        requires_active_at_year_end: true
+    draw: {type: non_recoverable, months: 3, pct_of_target: 1.0}
+
+  SPEC_OVERLAY:
+    name: Molecular Specialist - Overlay
+    roles: [SPECIALIST]
+    components:
+      - id: overlay_revenue
+        type: quota
+        weight: 0.85
+        measure: OVERLAY
+        advance_cap: 1.0
+        curve: [[0.50, 0.20], [1.00, 1.00], [1.30, 1.90], [2.00, 2.50]]
+      - id: mbo
+        type: mbo
+        weight: 0.15
+        score_cap: 1.2
+        requires_active_at_year_end: true
+
+  MGR_ROLLUP:
+    name: Area / Regional Sales Leadership - Team Rollup
+    roles: [MANAGER, DIRECTOR]
+    components:
+      - id: team_revenue
+        type: quota
+        weight: 0.75
+        measure: ROLLUP
+        advance_cap: 1.0
+        curve: [[0.80, 0.50], [1.00, 1.00], [1.20, 1.50], [1.50, 1.80]]
+      - id: mbo
+        type: mbo
+        weight: 0.25
+        score_cap: 1.2
+        requires_active_at_year_end: true
+
+spiffs:
+  - id: Q2_MOLECULAR_PLACEMENT
+    name: Q2 Molecular instrument placement
+    kind: per_unit
+    eligible_plans: [AE_CORE, KAM_STRATEGIC]
+    start: 2026-04-01
+    end: 2026-06-30
+    product_family: MOLECULAR
+    product_category: INSTRUMENT
+    amount_usd: 1500
+    max_units_per_rep: 4
+    clawback_on_cancel: true
+  - id: H2_SOFTWARE_ATTACH
+    name: H2 software attach
+    kind: pct_of_revenue
+    eligible_plans: [AE_CORE, KAM_STRATEGIC]
+    start: 2026-07-01
+    end: 2026-12-31
+    product_category: SOFTWARE
+    rate: 0.04
